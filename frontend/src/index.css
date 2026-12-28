@@ -1,0 +1,26 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #2a78d6;
+  --green:   #1baf7a;
+  --red:     #e34948;
+  --amber:   #eda100;
+  --purple:  #4a3aa7;
+  --bg:      #f6f7f9;
+  --surface: #ffffff;
+  --border:  #e2e4e9;
+  --text:    #0b0b0b;
+  --muted:   #6b7280;
+  --radius:  8px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button { cursor: pointer; font-family: inherit; }
+input  { font-family: inherit; }
