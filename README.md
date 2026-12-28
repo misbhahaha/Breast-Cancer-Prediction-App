@@ -144,3 +144,9 @@ curl -X POST http://localhost:8000/api/predict/ \
 - The Django database is not used (DATABASES = {} in settings.py).
 - The React dev server proxies `/api/*` requests to `localhost:8000` via
   the `"proxy"` field in package.json.
+
+## Live demo
+
+https://breast-cancer-frontend-wz8q.onrender.com
+
+The first visit may take about a minute while the free server wakes up. Educational demo only, not for medical use.
