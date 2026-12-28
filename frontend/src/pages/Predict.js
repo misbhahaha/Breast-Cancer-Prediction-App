@@ -82,6 +82,7 @@ export default function Predict() {
   if (!ranges)          return <div className="loading-state"><div className="spinner" /><p>Loading feature ranges…</p></div>;
 
   const isMalignant = result?.prediction === 'Malignant';
+  const isUncertain = Number(result?.confidence) < 70;
 
   return (
     <div>
@@ -136,17 +137,17 @@ export default function Predict() {
           {/* Result card */}
           {result ? (
             <div style={{
-              background: isMalignant ? '#fef2f2' : '#f0fdf4',
-              border: `2px solid ${isMalignant ? '#fecaca' : '#bbf7d0'}`,
+              background: isUncertain ? '#fffbeb' : isMalignant ? '#fef2f2' : '#f0fdf4',
+              border: `2px solid ${isUncertain ? '#fde68a' : isMalignant ? '#fecaca' : '#bbf7d0'}`,
               borderRadius: 12, padding: 24, marginBottom: 16,
             }}>
               <p style={{ fontSize: 12, fontWeight: 600, color: '#6b7280', marginBottom: 8 }}>PREDICTION</p>
               <p style={{
                 fontSize: 32, fontWeight: 700,
-                color: isMalignant ? '#dc2626' : '#16a34a',
+                color: isUncertain ? '#b45309' : isMalignant ? '#dc2626' : '#16a34a',
                 margin: '0 0 4px',
               }}>
-                {isMalignant ? '🔴' : '🟢'} {result.prediction}
+                {isUncertain ? '🟡 Uncertain' : (isMalignant ? '🔴 ' : '🟢 ') + result.prediction}
               </p>
               <p style={{ fontSize: 13, color: '#6b7280', margin: '0 0 20px' }}>
                 Confidence: <strong style={{ color: '#111' }}>{result.confidence}%</strong>
