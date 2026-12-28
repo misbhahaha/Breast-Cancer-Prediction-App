@@ -141,7 +141,7 @@ curl -X POST http://localhost:8000/api/predict/ \
 
 - The dataset is loaded from **scikit-learn's built-in loader** — no Kaggle
   account or CSV download required.
-- The Django database is not used (DATABASES = {} in settings.py).
+- Django is configured with SQLite (db.sqlite3), which is not included in the repository.
 - The React dev server proxies `/api/*` requests to `localhost:8000` via
   the `"proxy"` field in package.json.
 
