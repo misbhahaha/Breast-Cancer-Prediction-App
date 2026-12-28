@@ -14,7 +14,7 @@ export default function Overview() {
   useEffect(() => {
     fetchStats()
       .then(setStats)
-      .catch(() => setError('Could not load stats. Is the Django server running on port 8000?'));
+      .catch(() => setError('Could not load stats. The server may be waking up. Wait a minute, then refresh.'));
   }, []);
 
   if (error)  return <div className="error-state">{error}</div>;

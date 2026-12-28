@@ -54,7 +54,7 @@ export default function Predict() {
         SLIDER_FEATURES.forEach(f => { if (r[f]) init[f] = r[f].mean; });
         setValues(init);
       })
-      .catch(() => setError('Could not load feature ranges. Is the Django server running on port 8000?'));
+      .catch(() => setError('Could not load feature ranges. The server may be waking up. Wait a minute, then refresh.'));
   }, []);
 
   const handlePredict = async () => {

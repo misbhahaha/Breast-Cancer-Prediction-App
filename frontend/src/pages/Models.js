@@ -53,7 +53,7 @@ export default function Models() {
   useEffect(() => {
     fetchModels()
       .then(setModels)
-      .catch(() => setError('Could not load models. Is the Django server running on port 8000?'));
+      .catch(() => setError('Could not load models. The server may be waking up. Wait a minute, then refresh.'));
   }, []);
 
   if (error)   return <div className="error-state">{error}</div>;

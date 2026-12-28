@@ -14,7 +14,7 @@ export default function Features() {
   useEffect(() => {
     Promise.all([fetchFeatures(), fetchCorrelation()])
       .then(([f, c]) => { setFeatures(f); setCorr(c); })
-      .catch(() => setError('Could not load features. Is the Django server running on port 8000?'));
+      .catch(() => setError('Could not load features. The server may be waking up. Wait a minute, then refresh.'));
   }, []);
 
   if (error)              return <div className="error-state">{error}</div>;
